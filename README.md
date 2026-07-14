@@ -63,7 +63,7 @@ The intuition: the more structure/correlation the plaintext has, the easier it s
 ├── cipher.py             # Pure-Python SIMON block cipher (inmcm implementation)
 ├── generate.py           # Builds Dataset-1..7 by encrypting known plaintexts
 ├── preprocessing.py      # CSV → normalised (X, y) tensors for the LSTM
-├── model.py              # Reference BiLSTM model definition
+├── model.py              # Reference LSTM model definition
 │
 ├── train_ctt.py          # Round-by-round training — Correlated Text Test
 ├── train_nctt.py         # Round-by-round training — Non-Correlated Text Test
@@ -101,13 +101,13 @@ To regenerate the datasets you need three PDF files at `pdfs/1.pdf`, `pdfs/2.pdf
 
 ## Model architecture
 
-The reference model (`model.py`) is a stacked **bidirectional LSTM** regressor:
+The reference model (`model.py`) is a stacked **LSTM** regressor:
 
 ```
 Input (8, 1)
- → Bidirectional(LSTM(64, tanh, return_sequences=True))
+ → LSTM(64, tanh, return_sequences=True)
  → Dropout(0.5)
- → Bidirectional(LSTM(64, tanh))
+ → LSTM(64, tanh)
  → Dropout(0.5)
  → Dense(8, linear)         # predicts the 8 plaintext bytes
 ```
@@ -140,7 +140,7 @@ python cipher.py            # runs the SIMON-32/64 test vector
 **Inspect the model:**
 
 ```bash
-python model.py             # prints the BiLSTM summary
+python model.py             # prints the LSTM summary
 ```
 
 **Verify data loading:**
